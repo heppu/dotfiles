@@ -58,3 +58,7 @@
 !/init/**
 !/yazi
 !/yazi/**
+!/xdg-desktop-portal
+!/xdg-desktop-portal/**
+!/xdg-desktop-portal-termfilechooser
+!/xdg-desktop-portal-termfilechooser/**
