@@ -7,7 +7,7 @@ return {
         golangci_lint_ls = {
           cmd = { "golangci-lint-langserver" },
           filetypes = { "go", "gomod" },
-          root_dir = require("lspconfig.util").root_pattern("go.mod", ".git"),
+          root_markers = { "go.work", "go.mod" },
           init_options = {
             command = {
               vim.fn.expand("~/go/bin/golangci-lint"),

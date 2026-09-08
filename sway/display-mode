@@ -1,0 +1,84 @@
+#!/bin/sh
+# Switch between the desk monitors and the TV. Usage: display-mode work|game|toggle
+
+# Works from an SSH shell too: find the running sway session's socket.
+: "${XDG_RUNTIME_DIR:=/run/user/$(id -u)}"
+export XDG_RUNTIME_DIR
+if [ ! -S "${SWAYSOCK:-}" ]; then
+	for s in "$XDG_RUNTIME_DIR"/sway-ipc.*.sock; do
+		pid=${s%.sock}; pid=${pid##*.}
+		[ -d "/proc/$pid" ] && SWAYSOCK=$s
+	done
+	export SWAYSOCK
+fi
+[ -S "${SWAYSOCK:-}" ] || { echo "display-mode: no running sway session found" >&2; exit 1; }
+
+DP1='Dell Inc. DELL U3225QE DJC9C84'
+DP2='Dell Inc. DELL U5226KW 1NXKGF4'
+TV='LG Electronics LG TV SSCR2 0x01010101'
+
+# All display audio goes through the RX 9070 HDMI codec. The codec port for a
+# given display is found from its ELD, the number changes with cabling.
+CARD=alsa_card.pci-0000_03_00.1
+SINK_BASE=alsa_output.pci-0000_03_00.1
+
+audio() {
+	n=
+	for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+		n=$(grep -ls "monitor_name.*$1" /proc/asound/HDMI/eld#* 2>/dev/null | head -1 | sed 's/.*\.//')
+		[ -n "$n" ] && break
+		sleep 0.5
+	done
+	if [ -z "$n" ]; then
+		echo "display-mode: no audio port for $1" >&2
+		return 1
+	fi
+	if [ "$n" = 0 ]; then
+		suffix=hdmi-stereo
+	else
+		suffix=hdmi-stereo-extra$n
+	fi
+	pactl set-card-profile "$CARD" "output:$suffix"
+	for _ in 1 2 3 4 5 6 7 8 9 10; do
+		pactl list sinks short | grep -q "$SINK_BASE.$suffix" && break
+		sleep 0.3
+	done
+	pactl set-default-sink "$SINK_BASE.$suffix"
+	for id in $(pactl list sink-inputs short | cut -f1); do
+		pactl move-sink-input "$id" "$SINK_BASE.$suffix" || true
+	done
+}
+
+work() {
+	swaymsg output "\"$DP1\"" enable scale 1.5 transform 90 position 0 0 mode 3840x2160@120.000Hz
+	swaymsg output "\"$DP2\"" enable scale 1.5 position 1440 396 mode 6144x2560@119.996Hz
+	swaymsg output "\"$TV\"" disable
+	audio "DELL U5226KW"
+}
+
+game() {
+	swaymsg output "\"$TV\"" enable scale 2 transform normal position 0 0 mode 3840x2160@120.000Hz
+	swaymsg output "\"$DP1\"" disable
+	swaymsg output "\"$DP2\"" disable
+	audio "LG TV"
+}
+
+# waybar tends to die when every output it sits on goes away
+waybar_check() {
+	sleep 2
+	pgrep -x waybar >/dev/null || swaymsg exec 'waybar -c ~/.config/waybar/$(hostname).jsonc' >/dev/null
+}
+
+case "${1:-toggle}" in
+work) work; waybar_check ;;
+game) game; waybar_check ;;
+toggle)
+	if swaymsg -t get_outputs | jq -e --arg tv "$TV" '.[] | select(("\(.make) \(.model) \(.serial)") == $tv and .active)' >/dev/null; then
+		work
+	else
+		game
+	fi
+	waybar_check
+	;;
+*) echo "usage: display-mode work|game|toggle" >&2; exit 2 ;;
+esac

@@ -4,6 +4,10 @@ output "Dell Inc. DELL U5226KW 1NXKGF4" enable scale 1.5 position 1440,396 mode 
 output "GSS edid.build 0x00000001" disable scale 1.5 position 0,0 mode 2880x1800@59.990Hz
 output "SPD NanoKVM-Pro NanoKVM-1080P" disable position 4853,480 mode 1920x1080@60.000Hz
 output "SPD NanoKVM-Pro NanoKVM-2K" disable position 4853,480 mode 1920x1080@60.000Hz
+output "LG Electronics LG TV SSCR2 0x01010101" disable
+
+# Work (two Dells) or game (TV over HDMI), see display-mode
+bindsym $mod+g exec ~/.config/sway/display-mode toggle
 
 ### Workspace layout
 workspace 1 output "Dell Inc. DELL U3225QE DJC9C84"
