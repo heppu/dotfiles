@@ -51,3 +51,14 @@ done
 
 swaymsg splith >/dev/null
 swaymsg "exec kitty --working-directory '$target' -- nvim -c 'autocmd User VeryLazy ++once lua Snacks.terminal()'" >/dev/null
+
+for _ in $(seq 1 50); do
+    count=$(swaymsg -t get_tree | jq --argjson ws "$ws" '
+        [.. | objects | select(.type? == "workspace" and .num == $ws)][0]
+        | [.. | objects | select(.app_id? == "kitty")] | length
+    ')
+    [ "$count" -ge 2 ] && break
+    sleep 0.05
+done
+
+swaymsg "resize set width 66 ppt" >/dev/null
