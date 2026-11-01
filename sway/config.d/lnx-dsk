@@ -37,3 +37,6 @@ input type:keyboard {
 input "1133:16495:Logitech_MX_Ergo" {
   pointer_accel 1
 }
+
+# DLNA server for desktop audio (~/.config/rygel.conf)
+exec rygel

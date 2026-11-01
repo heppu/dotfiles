@@ -34,3 +34,6 @@ bindsym XF86MonBrightnessDown exec brillo -U 2 && (echo "$(brillo -G) / 1" | bc 
 
 
 exec_always ~/.config/kanshi/run.sh
+
+# DLNA server for desktop audio (~/.config/rygel.conf)
+exec rygel

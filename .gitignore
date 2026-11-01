@@ -62,3 +62,7 @@
 !/xdg-desktop-portal/**
 !/xdg-desktop-portal-termfilechooser
 !/xdg-desktop-portal-termfilechooser/**
+!/rygel.conf
+!/pipewire/
+!/pipewire/pipewire.conf.d/
+!/pipewire/pipewire.conf.d/dlna-sink.conf
