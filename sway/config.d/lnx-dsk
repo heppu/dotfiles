@@ -12,12 +12,14 @@ bindsym $mod+g exec ~/.config/sway/display-mode toggle
 ### Workspace layout
 workspace 1 output "Dell Inc. DELL U3225QE DJC9C84"
 workspace 2 output "Dell Inc. DELL U3225QE DJC9C84"
-workspace 3 output "Dell Inc. DELL U5226KW 1NXKGF4"
+workspace 3 output "Dell Inc. DELL U3225QE DJC9C84"
+workspace 4 output "Dell Inc. DELL U5226KW 1NXKGF4"
 
 # Windows map seconds after the exec fires, so pin the chat apps by criteria
 # instead of racing `workspace N; exec`.
 assign [app_id="com.mattermost.Desktop"] workspace number 1
 assign [app_id="com.github.IsmaelMartinez.teams_for_linux"] workspace number 2
+assign [app_id="herdr"] workspace number 3
 
 exec ~/.config/sway/lnx-layout
 
