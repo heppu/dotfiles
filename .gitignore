@@ -66,3 +66,5 @@
 !/pipewire/
 !/pipewire/pipewire.conf.d/
 !/pipewire/pipewire.conf.d/dlna-sink.conf
+!/herdr
+!/herdr/config.toml
