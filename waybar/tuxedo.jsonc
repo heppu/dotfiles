@@ -20,6 +20,7 @@
     "network",
     "custom/apk",
     "custom/flatpak",
+    "custom/zalpine",
     "custom/theme",
     "custom/zfs",
     "custom/wireguard",
@@ -34,6 +35,13 @@
     "signal": 8,
     "exec-on-event": false,
     "tooltip": false
+  },
+  "custom/zalpine": {
+    "format": "{} \uf021",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 3600,
+    "exec": "~/.config/waybar/custom/zalpine-updates.sh"
   },
   "custom/flatpak": {
     "format": "{} ",

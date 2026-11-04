@@ -20,11 +20,19 @@
     "memory",
     "custom/apk",
     "custom/flatpak",
+    "custom/zalpine",
     "custom/zfs#data",
     "custom/zfs#pool",
     "custom/wireguard",
     "tray"
   ],
+  "custom/zalpine": {
+    "format": "{} \uf021",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 3600,
+    "exec": "~/.config/waybar/custom/zalpine-updates.sh"
+  },
   "custom/flatpak": {
     "format": "{} ",
     "return-type": "json",
