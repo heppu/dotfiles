@@ -19,6 +19,7 @@
     "battery",
     "network",
     "custom/apk",
+    "custom/flatpak",
     "custom/theme",
     "custom/zfs",
     "custom/wireguard",
@@ -33,6 +34,13 @@
     "signal": 8,
     "exec-on-event": false,
     "tooltip": false
+  },
+  "custom/flatpak": {
+    "format": "{} ",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 3600,
+    "exec": "~/.config/waybar/custom/flatpak-updates.sh"
   },
   "custom/apk": {
     "format": "{} ",

@@ -19,11 +19,19 @@
     "cpu",
     "memory",
     "custom/apk",
+    "custom/flatpak",
     "custom/zfs#data",
     "custom/zfs#pool",
     "custom/wireguard",
     "tray"
   ],
+  "custom/flatpak": {
+    "format": "{} ",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 3600,
+    "exec": "~/.config/waybar/custom/flatpak-updates.sh"
+  },
   "custom/apk": {
     "format": "{} ",
     "return-type": "json",
