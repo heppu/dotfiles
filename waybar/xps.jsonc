@@ -17,6 +17,7 @@
     "backlight",
     "battery",
     "network",
+    "custom/wireguard",
     "tray"
   ],
   "bluetooth": {
@@ -134,6 +135,15 @@
       "󰤥",
       "󰤨"
     ]
+  },
+  "custom/wireguard": {
+    "format": "{}",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 30,
+    "signal": 8,
+    "exec": "~/.config/waybar/custom/wireguard.sh",
+    "on-click": "~/.config/waybar/custom/wireguard.sh select"
   },
   "tray": {
     "show-passive-items": true,

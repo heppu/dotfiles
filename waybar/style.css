@@ -56,6 +56,7 @@ window#waybar {
 #custom-apk,
 #custom-theme,
 #custom-zfs,
+#custom-wireguard,
 #tray {
     padding: 0 14px;
     margin: 0 0px;
@@ -67,6 +68,11 @@ window#waybar {
 #tray {
   border-right: none;
   border-left: none;
+}
+
+#custom-wireguard.connected {
+    background-color: #a3be8c;
+    color: #2e3440;
 }
 
 #custom-zfs.critical {

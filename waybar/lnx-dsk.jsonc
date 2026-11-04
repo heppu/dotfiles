@@ -21,6 +21,7 @@
     "custom/apk",
     "custom/zfs#data",
     "custom/zfs#pool",
+    "custom/wireguard",
     "tray"
   ],
   "custom/apk": {
@@ -129,6 +130,15 @@
     "critical-threshold": 85,
     "format-critical": "{temperatureC}°C ",
     "format": "{temperatureC}°C "
+  },
+  "custom/wireguard": {
+    "format": "{}",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 30,
+    "signal": 8,
+    "exec": "~/.config/waybar/custom/wireguard.sh",
+    "on-click": "~/.config/waybar/custom/wireguard.sh select"
   },
   "tray": {
     "show-passive-items": true,
