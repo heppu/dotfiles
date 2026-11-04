@@ -56,8 +56,7 @@ export PATH=$HOME/.zvm/bin:$PATH
 zstyle ':completion:*:make:*:targets' call-command true
 zstyle ':completion:*:*:make:*' tag-order 'targets'
 
-# User binaries
-export PATH=$HOME/.local/bin:$PATH
+# OpenCode
 export PATH=$HOME/.opencode/bin:$PATH
 
 autoload -Uz compinit promptinit bashcompinit select-word-style
@@ -102,6 +101,9 @@ if [[ $(ldd /bin/ls 2>/dev/null | grep -c musl) -gt 0 ]]; then
   export FNM_ARCH=x64-musl
 fi
 eval "$(fnm env --shell zsh --use-on-cd)"
+
+# Prefer user wrappers over commands installed by fnm.
+export PATH=$HOME/.local/bin:$PATH
 
 
 unlock-keyring() {

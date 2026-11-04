@@ -40,9 +40,6 @@ Move/rename this file where you want, then open it (Enter) to confirm.
 Quit yazi without opening it to cancel the save.
 ' >"$path"
 	set -- --chooser-file="$(quote "$tmpfile")" "$(quote "$path")"
-elif [ "$directory" = "1" ]; then
-	# Quit (q) in the wanted directory to select it.
-	set -- --cwd-file="$(quote "$out")" "$(quote "$path")"
 else
 	set -- --chooser-file="$(quote "$out")" "$(quote "$path")"
 fi

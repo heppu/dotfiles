@@ -296,3 +296,4 @@ exec waybar -c ~/.config/waybar/$(hostname).jsonc
 
 # Include machine specific configs
 include ~/.config/sway/config.d/$(hostname)
+
