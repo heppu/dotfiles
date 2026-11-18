@@ -1,6 +1,7 @@
 #!/bin/sh
 
-pkgs=$(apk list -u 2>/dev/null | awk '{print $1}')
+# --no-cache fetches fresh indexes without root, the system cache is only as new as the image.
+pkgs=$(apk --no-cache list -u 2>/dev/null | awk '{print $1}')
 pkg_count=$(echo $pkgs | wc -w)
 pkg_list=$(echo $pkgs | sed 's/ /\\r/g')
 
