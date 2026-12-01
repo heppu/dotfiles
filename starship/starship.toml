@@ -31,3 +31,6 @@ disabled = false
 
 [line_break]
 disabled = true
+
+[gcloud]
+disabled = true
