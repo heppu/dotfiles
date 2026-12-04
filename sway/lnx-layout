@@ -5,7 +5,6 @@
 
 flatpak run --user com.mattermost.Desktop &
 ~/.local/bin/elisa-teams &
-~/.local/bin/jamix-teams &
 
 kitty --single-instance --class herdr herdr &
 
