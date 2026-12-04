@@ -68,3 +68,7 @@
 !/pipewire/pipewire.conf.d/dlna-sink.conf
 !/herdr
 !/herdr/config.toml
+
+# Written by waybar/custom/theme-toggle.sh
+/kitty/colors/current.conf
+/waybar/colors.css
